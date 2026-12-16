@@ -46,6 +46,7 @@ Subject pages live in `src/content/docs/subjects/`. Resources from microbit.org 
 ## Finding and adding resources
 
 Asset records live in `src/data/assets/`, one JSON file per resource. All subject pages automatically display approved records whose `subjects` include the page's filename (without `.mdx`).
+The agriculture page groups lessons, curricula, and projects together, with separate sections for kits, videos, and news or other resources.
 
 1. Discover a draft and candidate links from a page:
 
@@ -63,11 +64,18 @@ The validator checks field shapes, evidence for known facts, subject names, and 
 # Agricultural and Food Science Assets
 
 - https://microbit.org/teach/lessons/helping-plants-grow-auto-farmer/
+- https://microbit.org/teach/lessons/helping-plants-grow/ 
 - https://growable.unl.edu/garden-tools-project/
 - https://digitalag.mste.illinois.edu/smart-plant-care/
 - https://www.youtube.com/watch?v=4T6fQP_4afE
 - https://www.elecfreaks.com/learn-en/microbitKit/smart_agriculture_kit/microbit-Smart-Agriculture-Kit.html
     - https://shop.elecfreaks.com/products/elecfreaks-micro-bit-smart-agriculture-kit-without-micro-bit-board
 - https://www.ffa.org/ffa-in-the-usa/farmbeats-technology-and-agriculture-working-together/
+- https://makecode.microbit.org/projects/soil-moisture
+- https://makecode.microbit.org/projects/plant-watering
+- https://www.instructables.com/Automatic-Plant-Watering-System-Using-a-Microbit/
+- https://www.youtube.com/watch?v=esbUdzT2Fa4
+- https://education.theiet.org/primary/teaching-resources/smart-greenhouse-project-bbc-microbit
+- https://microbit.org/projects/make-it-code-it/environment-exploration/
 
 

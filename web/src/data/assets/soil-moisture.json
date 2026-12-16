@@ -1,0 +1,20 @@
+{
+  "title": "Soil Moisture",
+  "url": "https://makecode.microbit.org/projects/soil-moisture",
+  "description": "Build and code a simple soil-moisture meter using a micro:bit, nails and crocodile clips.",
+  "subjects": ["agriculture-food-science"],
+  "type": "project",
+  "review": { "status": "approved", "checkedAt": "2026-12-16" },
+  "programs": {
+    "makecode": { "status": "yes", "note": "The coding guide provides MakeCode examples.", "source": "https://makecode.microbit.org/projects/soil-moisture/code" },
+    "micropython": { "status": "unknown" }
+  },
+  "requiresV2": { "status": "no", "note": "The guide reports measurements using both V1 and V2.", "source": "https://makecode.microbit.org/projects/soil-moisture/code" },
+  "accessories": {
+    "required": { "status": "yes", "note": "The materials list includes a battery pack, nails and crocodile clips.", "source": "https://makecode.microbit.org/projects/soil-moisture" },
+    "included": { "status": "unknown" },
+    "available": { "status": "unknown" }
+  },
+  "instructions": { "status": "yes", "note": "Make, code and connect guides are linked.", "source": "https://makecode.microbit.org/projects/soil-moisture" },
+  "video": { "status": "yes", "note": "The coding guide includes a video.", "source": "https://makecode.microbit.org/projects/soil-moisture/code" }
+}

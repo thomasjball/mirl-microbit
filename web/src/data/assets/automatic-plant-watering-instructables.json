@@ -1,0 +1,17 @@
+{
+  "title": "Automatic Plant Watering System Using a Micro:bit",
+  "url": "https://www.instructables.com/Automatic-Plant-Watering-System-Using-a-Microbit/",
+  "description": "A step-by-step build for an automatic watering system that uses a moisture sensor and pump.",
+  "subjects": ["agriculture-food-science"],
+  "type": "project",
+  "review": { "status": "approved", "checkedAt": "2026-12-16" },
+  "programs": { "makecode": { "status": "unknown", "note": "The guide discusses block coding in Tinkercad; MakeCode availability has not been verified." }, "micropython": { "status": "unknown" } },
+  "requiresV2": { "status": "unknown" },
+  "accessories": {
+    "required": { "status": "yes", "note": "The build uses a moisture sensor, pump and other electronic components.", "source": "https://www.instructables.com/Automatic-Plant-Watering-System-Using-a-Microbit/" },
+    "included": { "status": "unknown" },
+    "available": { "status": "unknown" }
+  },
+  "instructions": { "status": "yes", "note": "The page provides eight build steps.", "source": "https://www.instructables.com/Automatic-Plant-Watering-System-Using-a-Microbit/" },
+  "video": { "status": "unknown" }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Environment Exploration",
+  "url": "https://microbit.org/projects/make-it-code-it/environment-exploration/",
+  "description": "Use a micro:bit to measure temperature, light and sound, then record and analyze the results.",
+  "subjects": ["agriculture-food-science"],
+  "type": "project",
+  "review": { "status": "approved", "checkedAt": "2026-12-16" },
+  "programs": {
+    "makecode": { "status": "yes", "source": "https://microbit.org/projects/make-it-code-it/environment-exploration/" },
+    "micropython": { "status": "yes", "source": "https://microbit.org/projects/make-it-code-it/environment-exploration/" }
+  },
+  "requiresV2": { "status": "yes", "note": "The full project uses a microphone; the page describes adapting it for V1 without sound readings.", "source": "https://microbit.org/projects/make-it-code-it/environment-exploration/" },
+  "accessories": {
+    "required": { "status": "yes", "note": "A battery pack and a way to record measurements are listed.", "source": "https://microbit.org/projects/make-it-code-it/environment-exploration/" },
+    "included": { "status": "unknown" },
+    "available": { "status": "unknown" }
+  },
+  "instructions": { "status": "yes", "source": "https://microbit.org/projects/make-it-code-it/environment-exploration/" },
+  "video": { "status": "yes", "note": "The page references an introduction and coding guide video.", "source": "https://microbit.org/projects/make-it-code-it/environment-exploration/" }
+}
