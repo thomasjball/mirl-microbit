@@ -1,0 +1,17 @@
+{
+  "title": "Smart Plant Care",
+  "url": "https://digitalag.mste.illinois.edu/smart-plant-care/",
+  "description": "Hands-on activities using sensors and code to monitor the environment and care for a plant.",
+  "subjects": ["agriculture-food-science"],
+  "type": "curriculum",
+  "review": { "status": "approved", "checkedAt": "2026-12-16" },
+  "programs": { "makecode": { "status": "unknown" }, "micropython": { "status": "unknown" } },
+  "requiresV2": { "status": "unknown", "note": "The materials guide specifies a V2; whether V2 is required has not been verified." },
+  "accessories": {
+    "required": { "status": "yes", "note": "The guide lists sensors, clips, an LED and other components.", "source": "https://digitalag.mste.illinois.edu/smart-plant-care/" },
+    "included": { "status": "unknown" },
+    "available": { "status": "unknown", "note": "The guide links retailers; current stock has not been checked." }
+  },
+  "instructions": { "status": "yes", "note": "An activity booklet is linked.", "source": "https://digitalag.mste.illinois.edu/smart-plant-care/" },
+  "video": { "status": "unknown" }
+}

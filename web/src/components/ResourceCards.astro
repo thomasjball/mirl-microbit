@@ -1,0 +1,63 @@
+---
+import { CardGrid } from "@astrojs/starlight/components";
+import { assetSchema } from "../lib/assets.mjs";
+
+interface Props {
+  subject: string;
+}
+
+const modules = import.meta.glob("../data/assets/*.json", { eager: true, import: "default" });
+const assets = Object.values(modules)
+  .map((record) => assetSchema.parse(record))
+  .filter((record) => record.review.status === "approved" && record.subjects.includes(Astro.props.subject))
+  .sort((a, b) => a.title.localeCompare(b.title));
+---
+
+{assets.length === 0 ? (
+  <p>No reviewed resources have been added for this subject yet.</p>
+) : (
+  <CardGrid>
+    {assets.map((asset) => (
+      <article class="resource-card">
+        <h3><a href={asset.url}>{asset.title}</a></h3>
+        {asset.image && (
+          <figure>
+            <img src={asset.image.url} alt={asset.image.alt} loading="lazy" />
+            <figcaption>Image: <a href={asset.image.source}>{asset.image.credit}</a></figcaption>
+          </figure>
+        )}
+        <p>{asset.description}</p>
+        <p><strong>Type:</strong> {asset.type}</p>
+        <ul>
+          {[
+            { label: "MakeCode", fact: asset.programs.makecode },
+            { label: "MicroPython", fact: asset.programs.micropython },
+            { label: "Requires V2", fact: asset.requiresV2 },
+            { label: "Accessories required", fact: asset.accessories.required },
+            { label: "Accessories included", fact: asset.accessories.included },
+            { label: "Accessories available", fact: asset.accessories.available },
+            { label: "Instructions", fact: asset.instructions },
+            { label: "Video", fact: asset.video },
+          ].map(({ label, fact }) => (
+            <li>{label}: {fact.status}{fact.note && ` — ${fact.note}`}{fact.source && <> (<a href={fact.source}>source</a>)</>}</li>
+          ))}
+        </ul>
+        <p>Reviewed {asset.review.checkedAt}</p>
+      </article>
+    ))}
+  </CardGrid>
+)}
+
+<style>
+  .resource-card {
+    border: 1px solid var(--sl-color-gray-5);
+    padding: 1.5rem;
+  }
+  .resource-card h3 {
+    margin-top: 0;
+  }
+  .resource-card img {
+    max-width: 100%;
+    height: auto;
+  }
+</style>

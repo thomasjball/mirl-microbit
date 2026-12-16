@@ -1,0 +1,16 @@
+{
+  "title": "Garden TOOLS Project",
+  "url": "https://growable.unl.edu/garden-tools-project/",
+  "description": "A grades 3–5 curriculum using micro:bits to collect data and tackle challenges in school gardens.",
+  "subjects": ["agriculture-food-science"],
+  "type": "curriculum",
+  "review": { "status": "approved", "checkedAt": "2026-12-16" },
+  "programs": {
+    "makecode": { "status": "unknown", "note": "Coding guides and finished code downloads are linked; program format needs checking." },
+    "micropython": { "status": "unknown" }
+  },
+  "requiresV2": { "status": "unknown" },
+  "accessories": { "required": { "status": "unknown" }, "included": { "status": "unknown" }, "available": { "status": "unknown" } },
+  "instructions": { "status": "yes", "note": "Coding guides and lesson plans are linked.", "source": "https://growable.unl.edu/garden-tools-project/" },
+  "video": { "status": "yes", "note": "The page links introductory tutorials.", "source": "https://growable.unl.edu/garden-tools-project/" }
+}

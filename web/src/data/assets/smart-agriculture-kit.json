@@ -1,0 +1,17 @@
+{
+  "title": "ELECFREAKS Smart Agriculture Kit",
+  "url": "https://www.elecfreaks.com/learn-en/microbitKit/smart_agriculture_kit/microbit-Smart-Agriculture-Kit.html",
+  "description": "A kit with sensors and other components for modeling agricultural systems.",
+  "subjects": ["agriculture-food-science"],
+  "type": "kit",
+  "review": { "status": "approved", "checkedAt": "2026-12-16" },
+  "programs": { "makecode": { "status": "unknown" }, "micropython": { "status": "unknown" } },
+  "requiresV2": { "status": "unknown" },
+  "accessories": {
+    "required": { "status": "yes", "note": "The projects use sensors and other components from the kit.", "source": "https://www.elecfreaks.com/learn-en/microbitKit/smart_agriculture_kit/microbit-Smart-Agriculture-Kit.html" },
+    "included": { "status": "yes", "note": "Sensors, a servo and other components are listed; the micro:bit is optional.", "source": "https://www.elecfreaks.com/learn-en/microbitKit/smart_agriculture_kit/microbit-Smart-Agriculture-Kit.html" },
+    "available": { "status": "unknown", "note": "Current stock has not been checked." }
+  },
+  "instructions": { "status": "yes", "note": "The component list includes a manual book.", "source": "https://www.elecfreaks.com/learn-en/microbitKit/smart_agriculture_kit/microbit-Smart-Agriculture-Kit.html" },
+  "video": { "status": "yes", "note": "A demonstration is listed separately on this page.", "source": "https://www.youtube.com/watch?v=4T6fQP_4afE" }
+}

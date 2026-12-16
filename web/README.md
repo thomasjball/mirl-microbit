@@ -21,12 +21,14 @@ including:
 
 - use astro starlight
 - have an index with a separate page for each subject
-- link to assets that are not included on or linked to https://microbit.org
 - answer the following questions for each asset
    - are MakeCode/MicroPython programs available?
    - does it require micro:bit V2?
    - does it include accessories? Are they available?
    - does it come with instructions?
+   - is there an associated video?
+   - is it a news item?
+- use cards to show each asset, with a brief description and pic, if possible, linking to the page of the asset
 
 # local development
 
@@ -39,6 +41,33 @@ npm run dev
 
 Build the site for production with `npm run build`, or preview a production build with `npm run preview`.
 
-Subject pages live in `src/content/docs/subjects/`. When adding an external resource, verify that it is not already included on or linked from microbit.org, and record program availability, micro:bit V2 requirements, accessory requirements and availability, and whether instructions are provided.
+Subject pages live in `src/content/docs/subjects/`. Resources from microbit.org and other sites are welcome.
+
+## Finding and adding resources
+
+Asset records live in `src/data/assets/`, one JSON file per resource. All subject pages automatically display approved records whose `subjects` include the page's filename (without `.mdx`).
+
+1. Discover a draft and candidate links from a page:
+
+   ```sh
+   npm run --silent assets:discover -- https://growable.unl.edu/garden-tools-project/ agriculture-food-science > draft.json
+   ```
+
+   The output contains a `draft` object, an optional suggested `candidateImage`, and up to 100 candidate links, not a finished record. Links can include navigation and unrelated pages. This script fetches only the supplied URL; review candidates before fetching them. Some sites may block automated requests or require JavaScript.
+2. Copy the `draft` object into a new JSON file in `src/data/assets/`. Review the original resource and fill in the description, type, subjects, and checklist. Use `yes`, `no`, or `unknown` for each fact; give a source URL for every `yes` or `no` and use notes for context. Unknown means not yet verified, not no. Distinguish required accessories, whether they are included, and whether they are currently available. Identify news using the `news` type.
+3. If an image can be displayed with permission, add an `image` object with its `url`, `alt`, `credit`, and source URL. Do not copy or hotlink images without checking their terms. Images are optional.
+4. Set `review.status` to `approved` and `review.checkedAt` to the review date (`YYYY-MM-DD`). Draft records are validated but never shown. Run `npm run assets:validate` and `npm run build`.
+
+The validator checks field shapes, evidence for known facts, subject names, and duplicate normalized URLs. `npm run assets:check-links` separately checks resource URLs over the network; failures can also be caused by site restrictions or transient errors and should be reviewed. Validation does not verify the accuracy of claims or image permissions.
+
+# Agricultural and Food Science Assets
+
+- https://microbit.org/teach/lessons/helping-plants-grow-auto-farmer/
+- https://growable.unl.edu/garden-tools-project/
+- https://digitalag.mste.illinois.edu/smart-plant-care/
+- https://www.youtube.com/watch?v=4T6fQP_4afE
+- https://www.elecfreaks.com/learn-en/microbitKit/smart_agriculture_kit/microbit-Smart-Agriculture-Kit.html
+    - https://shop.elecfreaks.com/products/elecfreaks-micro-bit-smart-agriculture-kit-without-micro-bit-board
+- https://www.ffa.org/ffa-in-the-usa/farmbeats-technology-and-agriculture-working-together/
 
 
