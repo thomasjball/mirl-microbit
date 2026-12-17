@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import DefaultHero from "@astrojs/starlight/components/Hero.astro";
+
+const { entry } = Astro.locals.starlightRoute;
+const hero = entry.data.hero;
+const image = hero?.image && "file" in hero.image ? hero.image : undefined;
+const showBanner = entry.slug === "" && hero && image && hero.actions.length === 0;
+---
+
+{showBanner && hero && image ? (
+  <div class="home-hero">
+    <div class="home-banner">
+      <Image
+        src={image.file}
+        alt={image.alt}
+        widths={[400, 800, 1024]}
+        sizes="(max-width: 50rem) 100vw, 65vw"
+        loading="eager"
+      />
+      <h1 id="_top" data-page-title set:html={hero.title ?? entry.data.title} />
+    </div>
+    {hero.tagline && <p class="tagline" set:html={hero.tagline} />}
+  </div>
+) : <DefaultHero />}
+
+<style>
+  .home-banner {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: white;
+  }
+  .home-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: translateY(-8%);
+  }
+  .home-banner h1 {
+    position: absolute;
+    inset: auto 0 0;
+    margin: 0;
+    padding: 1rem;
+    color: #17233c;
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    line-height: 1.15;
+    text-align: center;
+    text-shadow: 0 1px 5px white;
+  }
+  .tagline {
+    margin-top: 1.5rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-lg);
+    line-height: 1.6;
+  }
+</style>

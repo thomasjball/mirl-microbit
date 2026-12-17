@@ -1,0 +1,47 @@
+---
+interface Props {
+  twoColumns?: boolean;
+}
+
+const { twoColumns = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const subjects = [
+  ["computer-science-coding", "Computer Science & Coding"],
+  ["science", "Science"],
+  ["mathematics", "Mathematics"],
+  ["design-technology", "Design & Technology"],
+  ["music-sound", "Music & Sound"],
+  ["physical-education-health", "Physical Education & Health"],
+  ["art-textiles", "Art & Textiles"],
+  ["geography", "Geography"],
+  ["networking-communications", "Networking & Communications"],
+  ["transportation-logistics", "Transportation & Logistics"],
+  ["cybersecurity", "Cybersecurity"],
+  ["agriculture-food-science", "Agriculture & Food Science"],
+  ["disaster-response-safety", "Disaster Response & Safety"],
+  ["economics-business", "Economics & Business"],
+  ["language-literacy", "Language & Literacy"],
+];
+---
+
+<ul class:list={["subject-list", { "two-columns": twoColumns }]}>
+  {subjects.map(([slug, title]) => (
+    <li><a href={`${base}/subjects/${slug}/`}>{title}</a></li>
+  ))}
+</ul>
+
+<style>
+  .two-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 2rem;
+  }
+  .two-columns li {
+    margin-block: 0;
+  }
+  @media (max-width: 40rem) {
+    .two-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
