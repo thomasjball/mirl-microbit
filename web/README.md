@@ -17,7 +17,7 @@ including:
 - Economics & Business: Creating digital point-of-sale counters, tracking foot traffic in a mock storefront, or modeling supply chain tracking.
 - Language & Literacy: Programming scrolling text displays for storytelling, building interactive translation flashcards, or sending Morse code messages.
 
-# goals
+# instructions
 
 - use astro starlight
 - have an index with a separate page for each subject
@@ -65,9 +65,31 @@ The agriculture page groups lessons, curricula, and projects together, with sepa
    ```
 
    The output contains a `draft` object, an optional suggested `candidateImage`, and up to 100 candidate links, not a finished record. Links can include navigation and unrelated pages. This script fetches only the supplied URL; review candidates before fetching them. Some sites may block automated requests or require JavaScript.
-2. Copy the `draft` object into a new JSON file in `src/data/assets/`. Review the original resource and fill in the description, type, subjects, and checklist. Use `yes`, `no`, or `unknown` for each fact; give a source URL for every `yes` or `no` and use notes for context. Unknown means not yet verified, not no. Distinguish required accessories, whether they are included, and whether they are currently available. Identify news using the `news` type.
-3. If an image can be displayed with permission, add an `image` object with its `url`, `alt`, `credit`, and source URL. Do not copy or hotlink images without checking their terms. Images are optional.
-4. Set `review.status` to `approved` and `review.checkedAt` to the review date (`YYYY-MM-DD`). Draft records are validated but never shown. Run `npm run assets:validate` and `npm run build`.
+2. Copy the `draft` object into a new JSON file in `src/data/assets/` and review the original resource.
+
+   Each record has this metadata:
+
+   - `title`: the resource's display name.
+   - `url`: the canonical resource page URL.
+   - `description`: a concise summary displayed on subject cards.
+   - `subjects`: subject filename slugs, such as `agriculture-food-science`, that should display the resource.
+   - `type`: `lesson`, `curriculum`, `project`, `kit`, `video`, `news`, or `other`.
+   - `review`: `status` is `draft` or `approved`; approved records also require `checkedAt` as a `YYYY-MM-DD` review date.
+   - `programs`: `makecode` and `micropython` facts describing whether programs are available.
+   - `requiresV2`: whether the resource requires a micro:bit V2.
+   - `accessories`: three separate facts: `required`, `included`, and `available`.
+   - `instructions`: whether instructions are provided.
+   - `video`: whether an associated video is provided.
+
+   Each fact uses a `status`, an optional `note`, and, for `yes` or `no`, a `source` URL:
+
+   ```json
+   { "status": "yes", "note": "Optional context", "source": "https://example.com/evidence" }
+   ```
+
+   Use `yes` or `no` only for facts supported by a source URL. Use `unknown` when the fact is unverified rather than using `no`. Keep the two program formats separate, and keep the required, included, and currently available accessory facts separate.
+3. If an image can be displayed with permission, add an `image` object with `url`, `alt`, `credit`, and `source`. Do not copy or hotlink images without checking their terms. Images are optional.
+4. Set `review.status` to `approved` and `review.checkedAt` to the review date. Draft records are validated but are not displayed on the site. Run `npm run assets:validate` and `npm run build`.
 
 The validator checks field shapes, evidence for known facts, subject names, and duplicate normalized URLs. `npm run assets:check-links` separately checks resource URLs over the network; failures can also be caused by site restrictions or transient errors and should be reviewed. Validation does not verify the accuracy of claims or image permissions.
 
