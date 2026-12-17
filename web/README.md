@@ -32,16 +32,26 @@ including:
 
 # local development
 
-Install dependencies and start the local development server:
+Use Node.js 22.23.4 or newer. Install dependencies and start the local development server:
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
 Build the site for production with `npm run build`, or preview a production build with `npm run preview`.
 
 Subject pages live in `src/content/docs/subjects/`. Resources from microbit.org and other sites are welcome.
+
+## Publishing
+
+The GitHub Actions workflow builds and publishes the site to GitHub Pages on pushes to `main` and can also be run manually. In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
+
+The workflow supplies the Pages site URL and base path to Astro, so links work both on GitHub Pages and in local development. To reproduce a project-site build locally:
+
+```sh
+PAGES_SITE=https://thomasjball.github.io PAGES_BASE_PATH=/mirl-microbit npm run build
+```
 
 ## Finding and adding resources
 

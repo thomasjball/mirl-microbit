@@ -2,6 +2,9 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 
 export default defineConfig({
+  site: process.env.PAGES_SITE,
+  base: process.env.PAGES_BASE_PATH || "/",
+  compressHTML: true,
   integrations: [
     starlight({
       title: "micro:bit everywhere",
@@ -11,7 +14,7 @@ export default defineConfig({
       sidebar: [
         {
           label: "Subjects",
-          autogenerate: { directory: "subjects" },
+          items: [{ autogenerate: { directory: "subjects" } }],
         },
       ],
     }),

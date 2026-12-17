@@ -5,7 +5,7 @@ import DefaultHero from "@astrojs/starlight/components/Hero.astro";
 const { entry } = Astro.locals.starlightRoute;
 const hero = entry.data.hero;
 const image = hero?.image && "file" in hero.image ? hero.image : undefined;
-const showBanner = entry.slug === "" && hero && image && hero.actions.length === 0;
+const showBanner = entry.id === "" && hero && image && hero.actions.length === 0;
 ---
 
 {showBanner && hero && image ? (
